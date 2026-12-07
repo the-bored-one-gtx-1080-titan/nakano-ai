@@ -7,7 +7,10 @@ import com.example.model.SeasonEdition
 import com.example.model.SisterMessage
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.ThinkingLevel
 import com.google.firebase.ai.type.content
+import com.google.firebase.ai.type.generationConfig
+import com.google.firebase.ai.type.thinkingConfig
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -17,6 +20,12 @@ class NakanoAiRepository(
   private val studioClient: GeminiStudioClient = GeminiStudioClient(),
 ) {
   private val firebaseAi by lazy { Firebase.ai }
+
+  private fun demoGenerationConfig() = generationConfig {
+    thinkingConfig = thinkingConfig {
+      thinkingLevel = ThinkingLevel.LOW
+    }
+  }
 
   fun streamWelcomeGreeting(
     isDemoMode: Boolean,
@@ -47,6 +56,7 @@ class NakanoAiRepository(
     return if (isDemoMode) {
       val demoModel = firebaseAi.generativeModel(
         modelName = DEMO_GEMINI_MODEL,
+        generationConfig = demoGenerationConfig(),
         systemInstruction = content { text(dynamicSystemInstruction) },
       )
       demoModel.generateContentStream(content { text(prompt) })
@@ -93,6 +103,7 @@ class NakanoAiRepository(
     return if (isDemoMode) {
       val demoModel = firebaseAi.generativeModel(
         modelName = DEMO_GEMINI_MODEL,
+        generationConfig = demoGenerationConfig(),
         systemInstruction = content { text(dynamicSystemInstruction) },
       )
       val historyContents = turns.dropLast(1).map { turn ->

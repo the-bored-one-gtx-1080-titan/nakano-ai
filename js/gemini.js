@@ -32,6 +32,7 @@ async function streamSseGenerateContent({ apiKey, modelId, systemInstruction, tu
     modelId.trim()
   )}:streamGenerateContent?alt=sse`;
 
+  const thinkingLevel = modelId.trim() === "gemini-3.5-flash-lite" ? "minimal" : "low";
   const payload = {
     system_instruction: {
       parts: [{ text: systemInstruction }],
@@ -43,7 +44,8 @@ async function streamSseGenerateContent({ apiKey, modelId, systemInstruction, tu
     generationConfig: {
       temperature: 0.85,
       topP: 0.95,
-      maxOutputTokens: 650,
+      maxOutputTokens: 2048,
+      thinkingConfig: { thinkingLevel },
     },
   };
 

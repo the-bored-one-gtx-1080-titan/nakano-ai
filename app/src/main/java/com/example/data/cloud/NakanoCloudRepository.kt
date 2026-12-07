@@ -640,8 +640,11 @@ class NakanoCloudRepository(
       writePayload(includeBillingFields = true, safeModel = modelId)
     } catch (e: FirebaseFirestoreException) {
       if (e.code == FirebaseFirestoreException.Code.PERMISSION_DENIED) {
-        // Fallback if remote Firestore rules haven't added gemini-2.5-pro or billing fields yet.
-        val legacySafeModel = if (modelId == "gemini-2.5-pro") "gemini-2.5-flash" else modelId
+        // Fallback if remote Firestore rules haven't been updated for Gemini 3.5/3.8/4 IDs yet.
+        val legacySafeModel = when (modelId) {
+          GeminiModels.DEFAULT_MODEL -> "gemini-2.0-flash-lite"
+          else -> "gemini-2.5-flash"
+        }
         writePayload(includeBillingFields = false, safeModel = legacySafeModel)
       } else {
         throw e

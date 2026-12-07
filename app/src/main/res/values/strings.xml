@@ -135,7 +135,7 @@
     <string name="pay_locked_note">Locked — tap Upgrade or Try 3 Free Turns</string>
 
     <string name="try_sheet_title">Try the Model Playground</string>
-    <string name="try_sheet_subtitle">Test Gemini 2.5 Flash or Gemini 2.5 Pro live before upgrading. Main chats stay on your unlocked tier.</string>
+    <string name="try_sheet_subtitle">Test Gemini 3.8 Flash or Gemini 4 Hydrogen live before upgrading. Main chats stay on your unlocked tier.</string>
     <string name="try_turns_badge">%1$d / 3 Free Turns Left</string>
     <string name="try_turns_exhausted_title">Free Trial Turns Complete</string>
     <string name="try_turns_exhausted_body">You have used all 3 free trial turns. Upgrade on the Pay page to keep chatting with Supporter Pro or VIP Legendary.</string>

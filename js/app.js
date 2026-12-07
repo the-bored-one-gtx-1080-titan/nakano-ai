@@ -6,9 +6,11 @@ import {
   MAX_TRIAL_TURNS,
   NAKANO_SISTERS,
   OWNER_VIP_EMAIL,
+  PRO_GEMINI_MODEL,
   SEASON_EDITIONS,
   SEASON_PREFERENCES,
   SUBSCRIPTION_TIERS,
+  VIP_GEMINI_MODEL,
   baselineScoreFor,
   canTierUseModel,
   defaultProgressFor,
@@ -199,7 +201,7 @@ const state = {
   payHighlightedTier: "PRO",
   playground: {
     sisterId: "MIKU",
-    modelId: "gemini-2.5-flash",
+    modelId: PRO_GEMINI_MODEL,
     promptInput: "",
     activePrompt: "",
     responseText: "",
@@ -911,13 +913,13 @@ function renderAccountModal() {
   const email = state.user?.email || "";
   const isOwner = email.toLowerCase().trim() === OWNER_VIP_EMAIL;
 
-  let tierDesc = "Using Gemini 2.0 Flash-Lite. Upgrade to Supporter Pro to unlock Gemini 2.5 Flash.";
+  let tierDesc = "Using Gemini 3.5 Flash-Lite. Upgrade to Supporter Pro to unlock Gemini 3.8 Flash.";
   if (tierId === "VIP") {
     tierDesc = isOwner
       ? "Owner VIP Account: Full unrestricted access to all Gemini models."
-      : "VIP Legendary active. Enjoy Gemini 2.5 Pro, 2.5 Flash, and 2.0 Flash-Lite.";
+      : "VIP Legendary active. Enjoy Gemini 4 Hydrogen, 3.8 Flash, and 3.5 Flash-Lite.";
   } else if (tierId === "PRO") {
-    tierDesc = "Supporter Pro active (Gemini 2.5 Flash). Upgrade to VIP for Gemini 2.5 Pro.";
+    tierDesc = "Supporter Pro active (Gemini 3.8 Flash). Upgrade to VIP for Gemini 4 Hydrogen.";
   }
 
   const editing = profiles.find((p) => p.id === state.editingProfileId) || null;
@@ -1058,7 +1060,7 @@ function renderPayModal() {
   dom.payModalBody.innerHTML = `
     <div class="trial-banner">
       <div style="flex:1;min-width:220px;">
-        <div style="font-weight:700;font-size:14.5px;">Try Gemini 2.5 Flash &amp; 2.5 Pro before upgrading</div>
+        <div style="font-weight:700;font-size:14.5px;">Try Gemini 3.8 Flash &amp; 4 Hydrogen before upgrading</div>
         <div style="font-size:12.5px;color:var(--on-surface-variant);margin-top:2px;">
           ${
             tierId === "FREE"
@@ -1214,7 +1216,7 @@ function renderTryModelModal() {
       <span class="trial-badge ${exhausted ? "exhausted" : ""}">
         ${unlimited ? `✨ Unlimited Preview (${escapeHtml(SUBSCRIPTION_TIERS[tierId].shortLabel)})` : exhausted ? `0 / ${MAX_TRIAL_TURNS} free turns left` : `🧪 ${remaining} / ${MAX_TRIAL_TURNS} free turns left`}
       </span>
-      <button class="outline-pill-btn" data-open-pay="${pg.modelId === "gemini-2.5-pro" ? "VIP" : "PRO"}" type="button">👑 View Pro &amp; VIP Plans</button>
+      <button class="outline-pill-btn" data-open-pay="${pg.modelId === VIP_GEMINI_MODEL ? "VIP" : "PRO"}" type="button">👑 View Pro &amp; VIP Plans</button>
     </div>
 
     <div>
@@ -1272,9 +1274,9 @@ function renderTryModelModal() {
       <div class="trial-banner" style="border-color:rgba(225,68,69,0.45);background:rgba(225,68,69,0.09);">
         <div style="flex:1;min-width:200px;">
           <div style="font-weight:700;font-size:14px;">All 3 free trial turns used</div>
-          <div style="font-size:12.5px;color:var(--on-surface-variant);margin-top:2px;">Upgrade to Supporter Pro (Gemini 2.5 Flash) or VIP Legendary (Gemini 2.5 Pro) for unlimited chats.</div>
+          <div style="font-size:12.5px;color:var(--on-surface-variant);margin-top:2px;">Upgrade to Supporter Pro (Gemini 3.8 Flash) or VIP Legendary (Gemini 4 Hydrogen) for unlimited chats.</div>
         </div>
-        <button class="primary-pill-btn" data-open-pay="${pg.modelId === "gemini-2.5-pro" ? "VIP" : "PRO"}" type="button">👑 Unlock Plans</button>
+        <button class="primary-pill-btn" data-open-pay="${pg.modelId === VIP_GEMINI_MODEL ? "VIP" : "PRO"}" type="button">👑 Unlock Plans</button>
       </div>`
         : ""
     }
@@ -1742,7 +1744,7 @@ function openPayModal(highlightTier = null) {
 }
 
 function openTryModelModal(presetModelId = null) {
-  if (presetModelId === "gemini-2.5-flash" || presetModelId === "gemini-2.5-pro") {
+  if (presetModelId === PRO_GEMINI_MODEL || presetModelId === VIP_GEMINI_MODEL) {
     state.playground.modelId = presetModelId;
   }
   state.playground.sisterId = state.selectedSisterId;

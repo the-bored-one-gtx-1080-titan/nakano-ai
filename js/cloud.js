@@ -283,7 +283,7 @@ async function upsertUserSettings(
     await writeDoc(true, safeModel);
   } catch (err) {
     if (err?.code === "permission-denied") {
-      const legacyModel = safeModel === "gemini-2.5-pro" ? "gemini-2.5-flash" : safeModel;
+      const legacyModel = safeModel === DEFAULT_GEMINI_MODEL ? "gemini-2.0-flash-lite" : "gemini-2.5-flash";
       await writeDoc(false, legacyModel);
     } else {
       throw err;

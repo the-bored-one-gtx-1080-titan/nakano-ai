@@ -64,7 +64,7 @@ sealed interface ResponseStreamState {
 
 data class TryModelPlaygroundState(
   val selectedSisterId: SisterId = SisterId.MIKU,
-  val targetModelId: String = "gemini-2.5-flash",
+  val targetModelId: String = GeminiModels.PRO_MODEL,
   val promptInput: String = "",
   val activePrompt: String = "",
   val responseText: String = "",
@@ -754,7 +754,8 @@ class StageViewModel(
   }
 
   fun selectPlaygroundModel(modelId: String) {
-    val safeModel = if (modelId == "gemini-2.5-pro") "gemini-2.5-pro" else "gemini-2.5-flash"
+    val normalized = GeminiModels.normalizeOrDefault(modelId)
+    val safeModel = if (normalized == GeminiModels.VIP_MODEL) GeminiModels.VIP_MODEL else GeminiModels.PRO_MODEL
     _tryModelState.update { it.copy(targetModelId = safeModel, errorMessage = null) }
   }
 

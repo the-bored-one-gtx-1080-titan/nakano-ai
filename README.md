@@ -5,7 +5,7 @@
 ## Features
 
 - **All Five Nakano Sisters**: Talk with **Ichika (`01`)**, **Nino (`02`)**, **Miku (`03`)**, **Yotsuba (`04`)**, and **Itsuki (`05`)** with deep canon databook profiles, rotating micro-lore notifications, and dynamic voice/arc progression.
-- **Cross-Device Sync**: Sign in with Google to sync conversations, saved Google AI Studio API key profiles, Gemini model tiers (`2.0 Flash-Lite`, `2.5 Flash`, `2.5 Pro`), quote bookmarks, and trust/arc states via Cloud Firestore—or use Browser Local mode directly on desktop.
+- **Cross-Device Sync**: Sign in with Google to sync conversations, saved Google AI Studio API key profiles, Gemini model tiers (`3.5 Flash-Lite`, `3.8 Flash`, `4 Hydrogen`), quote bookmarks, and trust/arc states via Cloud Firestore—or use Browser Local mode directly on desktop.
 - **Individual Chat History**: Browse and inspect each sister's separate message thread, resume any conversation, or clear individual chats independently.
 - **All-Seasons Editions**: Automatic or manual switching between **Spring**, **Summer**, **Autumn**, and **Christmas** ambient backdrops, canon scenes, and starter topics.
 - **Direct Android APK Downloads**: Built-in GitHub Releases integration in the Desktop Web Studio surfaces the latest `nakano-chat-android.apk` build automatically.

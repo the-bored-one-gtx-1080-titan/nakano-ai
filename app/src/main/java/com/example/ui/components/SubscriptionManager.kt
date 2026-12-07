@@ -147,9 +147,9 @@ fun SubscriptionManager(
       Text(
         text = when {
           isOwner -> "Owner Account: Full unrestricted access to all Gemini models and VIP privileges."
-          entitledTier == SubscriptionTier.FREE -> "Free Tier active (Gemini 2.0 Flash-Lite). Upgrade on the Pay page or test higher models in Try-the-Model."
-          entitledTier == SubscriptionTier.PRO -> "Supporter Pro active (Gemini 2.5 Flash). Upgrade on the Pay page to unlock Gemini 2.5 Pro."
-          else -> "Legendary VIP Pro active. Enjoy full access to Gemini 2.5 Pro & 2.5 Flash."
+          entitledTier == SubscriptionTier.FREE -> "Free Tier active (Gemini 3.5 Flash-Lite). Upgrade on the Pay page or test higher models in Try-the-Model."
+          entitledTier == SubscriptionTier.PRO -> "Supporter Pro active (Gemini 3.8 Flash). Upgrade on the Pay page to unlock Gemini 4 Hydrogen."
+          else -> "Legendary VIP Pro active. Enjoy full access to Gemini 4 Hydrogen & 3.8 Flash."
         },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,

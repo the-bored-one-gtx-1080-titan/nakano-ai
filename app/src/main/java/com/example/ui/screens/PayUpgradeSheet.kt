@@ -51,6 +51,7 @@ import androidx.core.net.toUri
 import com.example.R
 import com.example.billing.BillingConnectionStatus
 import com.example.billing.BillingUiState
+import com.example.model.GeminiModels
 import com.example.model.NakanoSister
 import com.example.model.SubscriptionTier
 
@@ -104,7 +105,11 @@ fun PayUpgradeSheet(
       // Try-the-Model Teaser Banner
       Surface(
         onClick = {
-          val previewModel = if (highlightedTier == SubscriptionTier.VIP) "gemini-2.5-pro" else "gemini-2.5-flash"
+          val previewModel = if (highlightedTier == SubscriptionTier.VIP) {
+            GeminiModels.VIP_MODEL
+          } else {
+            GeminiModels.PRO_MODEL
+          }
           onDismiss()
           onOpenTryModels(previewModel)
         },
@@ -135,7 +140,7 @@ fun PayUpgradeSheet(
               color = sister.accentColor,
             )
             Text(
-              text = "Test Gemini 2.5 Flash & 2.5 Pro with any sister before purchasing.",
+              text = "Test Gemini 3.8 Flash & 4 Hydrogen with any sister before purchasing.",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -190,7 +195,7 @@ fun PayUpgradeSheet(
         tier = SubscriptionTier.FREE,
         priceLabel = SubscriptionTier.FREE.fallbackPriceLabel,
         features = listOf(
-          "Gemini 2.0 Flash-Lite unlimited with your API key",
+          "Gemini 3.5 Flash-Lite unlimited with your API key",
           "All 5 Nakano sisters & canon dossiers",
           "Google Sign-In cloud history & seasonal editions",
           "3 free trial turns in the Try-the-Model Playground",
@@ -210,7 +215,7 @@ fun PayUpgradeSheet(
         tier = SubscriptionTier.PRO,
         priceLabel = proPrice,
         features = listOf(
-          "Unlocks Gemini 2.5 Flash for deeper canon nuance",
+          "Unlocks Gemini 3.8 Flash for deeper canon nuance",
           "Faster reasoning on Sengoku trivia & math tutoring",
           "Syncs Supporter Pro tier to your Google account",
         ),
@@ -231,8 +236,8 @@ fun PayUpgradeSheet(
         tier = SubscriptionTier.VIP,
         priceLabel = vipPrice,
         features = listOf(
-          "Unlocks Gemini 2.5 Pro (VIP Legendary Tier)",
-          "Full access to Flash-Lite, 2.5 Flash & 2.5 Pro",
+          "Unlocks Gemini 4 Hydrogen (VIP Legendary Tier)",
+          "Full access to 3.5 Flash-Lite, 3.8 Flash & 4 Hydrogen",
           "Best canon memory continuity & multi-turn prose",
         ),
         accent = Color(0xFFF59E0B),

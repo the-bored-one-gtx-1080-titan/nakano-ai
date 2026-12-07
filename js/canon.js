@@ -1,6 +1,10 @@
 export const OWNER_VIP_EMAIL = "pedroraccoon213@gmail.com";
 export const MAX_TRIAL_TURNS = 3;
 
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+export const PRO_GEMINI_MODEL = "gemini-3.8-flash";
+export const VIP_GEMINI_MODEL = "gemini-4-hydrogen";
+
 export const SUBSCRIPTION_TIERS = {
   FREE: {
     id: "FREE",
@@ -8,10 +12,10 @@ export const SUBSCRIPTION_TIERS = {
     label: "Free Tier",
     shortLabel: "Free",
     priceLabel: "$0 / forever",
-    includedModelId: "gemini-2.0-flash-lite",
+    includedModelId: DEFAULT_GEMINI_MODEL,
     accent: "#64748B",
     features: [
-      "Gemini 2.0 Flash-Lite unlimited with your key",
+      "Gemini 3.5 Flash-Lite unlimited with your key",
       "All 5 Nakano sisters & canon dossiers",
       "Google Sign-In sync & seasonal editions",
       "3 free trial turns in Try-the-Model Playground",
@@ -24,10 +28,10 @@ export const SUBSCRIPTION_TIERS = {
     shortLabel: "Pro",
     priceLabel: "$4.99 / mo",
     playSku: "nakano_supporter_pro",
-    includedModelId: "gemini-2.5-flash",
+    includedModelId: PRO_GEMINI_MODEL,
     accent: "#3478F6",
     features: [
-      "Unlocks Gemini 2.5 Flash for deeper roleplay",
+      "Unlocks Gemini 3.8 Flash for deeper roleplay",
       "Sharper canon memory & Sengoku / Math nuance",
       "Syncs Supporter Pro across Android & Desktop",
     ],
@@ -39,27 +43,34 @@ export const SUBSCRIPTION_TIERS = {
     shortLabel: "VIP",
     priceLabel: "$9.99 / mo",
     playSku: "nakano_vip_legendary",
-    includedModelId: "gemini-2.5-pro",
+    includedModelId: VIP_GEMINI_MODEL,
     accent: "#F59E0B",
     features: [
-      "Unlocks Gemini 2.5 Pro (VIP Legendary Tier)",
-      "Access to Flash-Lite, 2.5 Flash & 2.5 Pro",
+      "Unlocks Gemini 4 Hydrogen (VIP Legendary Tier)",
+      "Access to 3.5 Flash-Lite, 3.8 Flash & 4 Hydrogen",
       "Highest reasoning depth for long study arcs",
     ],
   },
 };
 
 export const GEMINI_MODELS = [
-  { id: "gemini-2.0-flash-lite", label: "Gemini 2.0 Flash-Lite", tierLabel: "Free Tier", requiredTier: "FREE" },
-  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash", tierLabel: "Supporter Pro", requiredTier: "PRO" },
-  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro", tierLabel: "VIP Legendary", requiredTier: "VIP" },
+  { id: DEFAULT_GEMINI_MODEL, label: "Gemini 3.5 Flash-Lite", tierLabel: "Free Tier", requiredTier: "FREE" },
+  { id: PRO_GEMINI_MODEL, label: "Gemini 3.8 Flash", tierLabel: "Supporter Pro", requiredTier: "PRO" },
+  { id: VIP_GEMINI_MODEL, label: "Gemini 4 Hydrogen", tierLabel: "VIP Legendary", requiredTier: "VIP" },
 ];
 
-export const DEFAULT_GEMINI_MODEL = "gemini-2.0-flash-lite";
+const LEGACY_MODEL_MAP = {
+  "gemini-2.0-flash-lite": DEFAULT_GEMINI_MODEL,
+  "gemini-2.5-flash-lite": DEFAULT_GEMINI_MODEL,
+  "gemini-2.0-flash": PRO_GEMINI_MODEL,
+  "gemini-2.5-flash": PRO_GEMINI_MODEL,
+  "gemini-2.5-pro": VIP_GEMINI_MODEL,
+};
 
 export function normalizeModelId(modelId) {
   const clean = (modelId || "").trim();
-  return GEMINI_MODELS.some((m) => m.id === clean) ? clean : DEFAULT_GEMINI_MODEL;
+  const migrated = LEGACY_MODEL_MAP[clean] || clean;
+  return GEMINI_MODELS.some((m) => m.id === migrated) ? migrated : DEFAULT_GEMINI_MODEL;
 }
 
 export function normalizeTierId(raw) {

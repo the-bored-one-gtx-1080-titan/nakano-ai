@@ -92,7 +92,7 @@ enum class SubscriptionTier(
     badgeLabel = "Pro",
     playProductId = "nakano_supporter_pro",
     fallbackPriceLabel = "$4.99 / mo",
-    includedModelId = "gemini-2.5-flash",
+    includedModelId = GeminiModels.PRO_MODEL,
   ),
   VIP(
     level = 2,
@@ -100,7 +100,7 @@ enum class SubscriptionTier(
     badgeLabel = "VIP",
     playProductId = "nakano_vip_legendary",
     fallbackPriceLabel = "$9.99 / mo",
-    includedModelId = "gemini-2.5-pro",
+    includedModelId = GeminiModels.VIP_MODEL,
   );
 
   fun unlocksModel(modelId: String): Boolean {
@@ -129,30 +129,41 @@ enum class SubscriptionTier(
 }
 
 object GeminiModels {
-  const val DEFAULT_MODEL = "gemini-2.0-flash-lite"
+  const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
+  const val PRO_MODEL = "gemini-3.8-flash"
+  const val VIP_MODEL = "gemini-4-hydrogen"
 
   val available: List<Pair<String, String>> = listOf(
-    "gemini-2.0-flash-lite" to "Gemini 2.0 Flash-Lite (Free Tier)",
-    "gemini-2.5-flash" to "Gemini 2.5 Flash (Supporter Tier)",
-    "gemini-2.5-pro" to "Gemini 2.5 Pro (VIP Legendary Tier)",
+    DEFAULT_MODEL to "Gemini 3.5 Flash-Lite (Free Tier)",
+    PRO_MODEL to "Gemini 3.8 Flash (Supporter Pro)",
+    VIP_MODEL to "Gemini 4 Hydrogen (VIP Legendary)",
   )
 
   val playgroundModels: List<Pair<String, String>> = listOf(
-    "gemini-2.5-flash" to "Gemini 2.5 Flash (Supporter Pro)",
-    "gemini-2.5-pro" to "Gemini 2.5 Pro (VIP Legendary)",
+    PRO_MODEL to "Gemini 3.8 Flash (Supporter Pro)",
+    VIP_MODEL to "Gemini 4 Hydrogen (VIP Legendary)",
+  )
+
+  private val legacyModelMap = mapOf(
+    "gemini-2.0-flash-lite" to DEFAULT_MODEL,
+    "gemini-2.5-flash-lite" to DEFAULT_MODEL,
+    "gemini-2.0-flash" to PRO_MODEL,
+    "gemini-2.5-flash" to PRO_MODEL,
+    "gemini-2.5-pro" to VIP_MODEL,
   )
 
   fun requiredTierFor(modelId: String?): SubscriptionTier {
-    return when (modelId?.trim()) {
-      "gemini-2.5-pro" -> SubscriptionTier.VIP
-      "gemini-2.5-flash" -> SubscriptionTier.PRO
+    return when (normalizeOrDefault(modelId)) {
+      VIP_MODEL -> SubscriptionTier.VIP
+      PRO_MODEL -> SubscriptionTier.PRO
       else -> SubscriptionTier.FREE
     }
   }
 
   fun normalizeOrDefault(modelId: String?): String {
     val trimmed = modelId?.trim().orEmpty()
-    return if (available.any { it.first == trimmed }) trimmed else DEFAULT_MODEL
+    val migrated = legacyModelMap[trimmed] ?: trimmed
+    return if (available.any { it.first == migrated }) migrated else DEFAULT_MODEL
   }
 
   fun effectiveForTier(modelId: String?, tier: SubscriptionTier): String {
@@ -161,8 +172,7 @@ object GeminiModels {
   }
 
   fun firestoreSafe(modelId: String?): String {
-    val normalized = normalizeOrDefault(modelId)
-    return normalized
+    return normalizeOrDefault(modelId)
   }
 }
 

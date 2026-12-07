@@ -47,6 +47,7 @@ class GeminiStudioClient {
     }
 
     val payload = buildRequestJson(
+      modelId = modelId,
       systemInstruction = systemInstruction,
       turns = turns,
     )
@@ -91,6 +92,7 @@ class GeminiStudioClient {
   }.flowOn(Dispatchers.IO)
 
   private fun buildRequestJson(
+    modelId: String,
     systemInstruction: String,
     turns: List<GeminiTurn>,
   ): JSONObject {
@@ -110,10 +112,12 @@ class GeminiStudioClient {
       put(JSONObject().put("text", systemInstruction))
     }
 
+    val thinkingLevel = if (modelId.trim() == "gemini-3.5-flash-lite") "minimal" else "low"
     val generationConfig = JSONObject()
       .put("temperature", 0.85)
       .put("topP", 0.95)
-      .put("maxOutputTokens", 650)
+      .put("maxOutputTokens", 2048)
+      .put("thinkingConfig", JSONObject().put("thinkingLevel", thinkingLevel))
 
     return JSONObject()
       .put("system_instruction", JSONObject().put("parts", sysParts))
